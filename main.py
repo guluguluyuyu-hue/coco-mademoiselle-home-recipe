@@ -22,6 +22,11 @@ def self_check() -> None:
     # Recipe sanity: drops must total 100 so the stated "=100" holds.
     assert sum(PROPORTIONS) == 100, f"proportions sum to {sum(PROPORTIONS)}, need 100"
     assert all(part > 0 for part in PROPORTIONS), "every proportion must be positive"
+    # Completeness: a usable home recipe must state its dilution, a
+    # maceration/rest step, and a skin-safety note, not just the drop counts.
+    lowered = ENTRY.lower()
+    for required in ("20ml alcohol", "macerate", "patch-test", "not the commercial formula"):
+        assert required in lowered, f"entry must mention {required!r}"
 
 
 def main() -> None:
